@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sky Whale: Kling 4.5 prompt by Irvan Creative</title>
+<meta name="description" content="The full prompt and start frame for a 45-second Kling 4.5 video. One generation, no cuts.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sky Whale: Kling 4.5 prompt">
+<meta property="og:description" content="The full prompt and start frame for a 45-second Kling 4.5 video. One generation, no cuts.">
+<meta property="og:image" content="https://irvanbriand-hub.github.io/prompts/sky-whale/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#D6E8F7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23F2D06B'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Young+Serif&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #17324D;
+    --ink-soft: #46607A;
+    --cloud: #F6F9FC;
+    --sky: #D6E8F7;
+    --paper: #FFFFFF;
+    --butter: #F2D06B;
+    --butter-deep: #E4BB45;
+    --teal: #1F7A74;
+    --gold: #C9801A;
+    --line: #C9D9E8;
+    --serif: "Young Serif", Georgia, serif;
+    --sans: "Atkinson Hyperlegible", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--cloud);
+    color: var(--ink);
+    font: 1.0625rem/1.6 var(--sans);
+  }
+  a { color: var(--teal); text-underline-offset: 0.18em; }
+  a:hover { color: var(--ink); }
+  :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
+
+  .wrap { width: min(100% - 2.5rem, 44rem); margin-inline: auto; }
+
+  /* Hero: the start frame is the thing people came for */
+  .hero { background: var(--sky); padding-bottom: 2.75rem; }
+  .frame { margin: 0 auto; max-width: 72rem; }
+  .frame img { display: block; width: 100%; height: auto; }
+  .frame figcaption { width: min(100% - 2.5rem, 44rem); margin: 0.6rem auto 0; font-size: 0.875rem; color: var(--ink-soft); }
+  @media (min-width: 60rem) {
+    .hero { padding-top: 2rem; }
+    .frame { width: min(100% - 4rem, 60rem); }
+    .frame img { border-radius: 1.25rem; }
+    .frame figcaption { width: auto; margin-inline: 0; }
+  }
+  h1 {
+    font: 400 clamp(3.25rem, 13vw, 6.75rem)/0.95 var(--serif);
+    letter-spacing: -0.02em;
+    margin: 1.75rem 0 1rem;
+  }
+  .lede { font-size: 1.1875rem; max-width: 34rem; margin: 0 0 1.75rem; }
+
+  .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 3rem; padding: 0.7rem 1.25rem;
+    border-radius: 999px; border: 2px solid var(--ink);
+    font: 700 1rem/1.2 var(--sans); color: var(--ink);
+    text-decoration: none; cursor: pointer;
+    background: transparent;
+  }
+  .btn-copy { background: var(--butter); border-color: var(--butter); }
+  .btn-copy:hover { background: var(--butter-deep); border-color: var(--butter-deep); color: var(--ink); }
+  .btn-line:hover { background: var(--ink); color: var(--cloud); }
+  .btn[data-copied] { background: var(--ink); border-color: var(--ink); color: var(--cloud); }
+
+  main section { margin-top: 3.25rem; }
+  h2 { font: 400 1.75rem/1.2 var(--serif); margin: 0 0 1rem; }
+
+  .settings { display: grid; grid-template-columns: max-content 1fr; gap: 0.5rem 1.5rem; margin: 0; }
+  .settings dt { color: var(--ink-soft); }
+  .settings dd { margin: 0; font-weight: 700; }
+
+  .steps { margin: 0; padding-left: 1.4rem; }
+  .steps li { padding-left: 0.35rem; margin-bottom: 0.5rem; }
+  .steps li::marker { font-family: var(--serif); color: var(--teal); }
+
+  /* Prompt: the bar sticks while you read so Copy is always one tap away */
+  .prompt-bar {
+    position: sticky; top: 0; z-index: 2;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem;
+    padding: 0.85rem 0; background: var(--cloud);
+    border-bottom: 1px solid var(--line);
+  }
+  .prompt-bar h2 { margin: 0; }
+  .prompt-bar .count { color: var(--ink-soft); font-size: 0.9375rem; }
+  .prompt-bar .tools { margin-left: auto; display: flex; align-items: center; gap: 1rem; }
+  .prompt-bar .tools a { font-weight: 700; font-size: 0.9375rem; }
+  .prompt-text {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    padding: 1.5rem 1.25rem;
+    margin-top: 1.25rem;
+    font-size: 1rem; line-height: 1.65;
+  }
+  .prompt-text p { margin: 0 0 0.9rem; }
+  .prompt-text .p-head { font: 700 0.9375rem/1.4 var(--sans); color: var(--teal); margin: 1.6rem 0 0.5rem; }
+  .prompt-text .p-head:first-child { margin-top: 0; }
+  .prompt-text > :last-child { margin-bottom: 0; }
+
+  video { display: block; width: 100%; height: auto; border-radius: 0.75rem; background: var(--ink); }
+  .note { color: var(--ink-soft); font-size: 0.9375rem; margin: 0.6rem 0 0; }
+
+  footer { margin-top: 4rem; padding: 2rem 0 3rem; border-top: 1px solid var(--line); color: var(--ink-soft); font-size: 0.9375rem; }
+  footer p { margin: 0 0 0.35rem; }
+
+  .copy-source { position: fixed; left: -9999px; top: 0; width: 1px; height: 1px; opacity: 0; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  @media (max-width: 30rem) {
+    .btn { flex: 1 1 100%; }
+    .prompt-bar .tools { margin-left: 0; width: 100%; }
+    .prompt-bar .tools .btn { flex: 1 1 auto; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .btn { transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <figure class="frame">
+    <img src="start-frame.jpg" width="1600" height="900"
+         alt="The start frame: a young woman in a yellow dress at an open turquoise door, reaching toward a golden fish that swims through the air toward a sunny meadow.">
+    <figcaption>The start frame. Upload this image as the first frame.</figcaption>
+  </figure>
+  <div class="wrap">
+    <h1>Sky Whale</h1>
+    <p class="lede">A 45-second Kling 4.5 video made from this one image and the prompt below. One generation, no cuts.</p>
+    <div class="actions">
+      <a class="btn btn-line" href="sky-whale-start-frame.png" download>Download start frame</a>
+      <button class="btn btn-copy" type="button" data-copy>Copy prompt</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section aria-labelledby="settings-h">
+    <h2 id="settings-h">Settings</h2>
+    <dl class="settings">
+      <dt>Model</dt><dd>Kling 4.5 (preview) on Higgsfield</dd>
+      <dt>Input</dt><dd>The image above as the start frame</dd>
+      <dt>Length</dt><dd>45 seconds</dd>
+      <dt>Aspect ratio</dt><dd>16:9</dd>
+      <dt>Resolution</dt><dd>1080p</dd>
+    </dl>
+  </section>
+
+  <section aria-labelledby="steps-h">
+    <h2 id="steps-h">How to use it</h2>
+    <ol class="steps">
+      <li>Download the start frame and upload it as the first frame.</li>
+      <li>Copy the prompt and paste all of it into the prompt box.</li>
+      <li>Set 45 seconds at 16:9, then generate.</li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="prompt-h">
+    <div class="prompt-bar">
+      <h2 id="prompt-h">Prompt</h2>
+      <span class="count">9,711 characters</span>
+      <div class="tools">
+        <a href="sky-whale-prompt.txt" download>Download .txt</a>
+        <button class="btn btn-copy" type="button" data-copy>Copy prompt</button>
+      </div>
+    </div>
+    <div class="prompt-text">
+      <p>Create a breathtaking 16:9 45-second cinematic animated fantasy short film, continuing seamlessly from the provided first frame.</p>
+      <p>A poetic journey of curiosity, freedom, discovery, and overwhelming wonder.</p>
+      <p class="p-head">VISUAL DIRECTION</p>
+      <p>Preserve the exact artistic identity of the first frame throughout the entire film. Premium stylized 3D animation with exquisite hand-painted storybook textures, painterly environments, beautifully sculpted shapes, expressive silhouettes, delicate brushwork, luminous colors and sophisticated animated feature-film cinematography.</p>
+      <p>Rich atmospheric perspective, soft volumetric sunlight, gentle cinematic bloom, warm golden rim lighting, enormous dimensional clouds, subtle environmental movement and extraordinary landscape scale.</p>
+      <p>The entire world feels alive, peaceful, elegant, magical and emotionally captivating.</p>
+      <p class="p-head">CHARACTER CONTINUITY</p>
+      <p>Maintain the same young woman from the first frame throughout the entire sequence. Wavy shoulder-length dark brown hair, small red ribbon flowing behind her, flowing butter-yellow dress with puff sleeves and fitted waist, barefoot.</p>
+      <p>Preserve her exact proportions, hairstyle, clothing, colors and illustrated appearance.</p>
+      <p>Follow her primarily from behind and occasionally from a three-quarter rear perspective. Communicate her emotions through posture, subtle head movements, hesitation, breathing and graceful body language.</p>
+      <p>The same luminous golden fish with delicate translucent flowing fins guides her throughout the journey.</p>
+      <p class="p-head">CINEMATIC SEQUENCE</p>
+      <p class="p-head">0–4 SECONDS | THE INVITATION</p>
+      <p>Begin exactly from the supplied first frame.</p>
+      <p>The magical golden fish gently swims through the air, its delicate translucent fins undulating gracefully, leaving a subtle trail of golden particles.</p>
+      <p>The woman&#x27;s fingers reach toward it with curiosity. Her red ribbon and yellow dress flutter softly in the breeze entering through the doorway.</p>
+      <p>The fish slips through the narrow opening.</p>
+      <p>She takes two gentle steps forward and pushes the turquoise wooden door fully open.</p>
+      <p>The camera slowly glides forward behind her.</p>
+      <p class="p-head">4–9 SECONDS | A WORLD BEYOND IMAGINATION</p>
+      <p>As the door opens, warm sunlight pours across the wooden floor. A handful of white flower petals drift into the room.</p>
+      <p>The camera follows her through the doorway as the exposure gently adapts to reveal an absolutely enormous floating paradise above an endless ocean of clouds.</p>
+      <p>Rolling emerald hills covered with millions of tiny white and pastel wildflowers stretch toward a distant crystal-clear lake.</p>
+      <p>Majestic floating islands rise at different distances across the horizon, crowned with ancient trees, delicate stone arches and waterfalls cascading into luminous clouds far below.</p>
+      <p>Towering white cumulus clouds create monumental shapes against a brilliant azure sky.</p>
+      <p>Sunbeams travel through the atmospheric mist.</p>
+      <p>She pauses briefly, overwhelmed by the scale and beauty of the landscape.</p>
+      <p>The golden fish circles ahead, inviting her to follow.</p>
+      <p class="p-head">9–16 SECONDS | THE JOY OF FREEDOM</p>
+      <p>She steps onto the meadow and gradually breaks into a joyful, graceful run after the golden fish.</p>
+      <p>The camera floats smoothly behind her at waist height, following her movement through the sunlit field.</p>
+      <p>Her yellow dress billows naturally with every stride. Her brown hair and red ribbon respond beautifully to the wind.</p>
+      <p>Tall grasses bend beneath her feet. Wildflowers sway in rolling waves across the hillside. Tiny white butterflies rise as she passes.</p>
+      <p>Flowers sweep past the foreground, creating rich cinematic parallax and a wonderful sensation of movement.</p>
+      <p>The camera gently drifts toward her rear-left side, revealing the magnificent floating islands and distant waterfalls beyond her.</p>
+      <p>She extends her arms slightly, enjoying the feeling of running freely through this impossible world.</p>
+      <p class="p-head">16–23 SECONDS | THE MIRROR LAKE</p>
+      <p>The meadow naturally slopes downward toward a vast shallow crystal-clear lake reflecting the enormous sky.</p>
+      <p>The golden fish glides just above the water.</p>
+      <p>She follows it, running barefoot into the ankle-deep lake.</p>
+      <p>Each footstep creates elegant, physically natural splashes and expanding circular ripples that catch the golden sunlight.</p>
+      <p>The camera gradually lowers close to the water surface, capturing her flowing yellow dress, her moving reflection and sparkling droplets suspended briefly in the sunlight.</p>
+      <p>Beneath the transparent water, several luminous golden fish appear and begin swimming alongside her.</p>
+      <p>The distant islands and waterfalls remain consistent across the horizon.</p>
+      <p class="p-head">23–30 SECONDS | THE SKY OCEAN</p>
+      <p>She gradually slows down and comes to a stop in the shallow water.</p>
+      <p>The original golden fish rises gently in front of her.</p>
+      <p>One by one, the other golden fish emerge from the lake and begin swimming through the air, their long translucent fins flowing like silk.</p>
+      <p>Dozens of luminous fish gracefully spiral around her before ascending toward the clouds in a beautiful flowing formation.</p>
+      <p>She raises her hand and tilts her head upward in silent amazement.</p>
+      <p>The camera rises smoothly from water level, following the ascending fish over her shoulder.</p>
+      <p>The wind gradually becomes stronger.</p>
+      <p>A mysterious enormous shadow slowly travels across the lake, the surrounding meadow and the woman.</p>
+      <p>The music becomes quiet for a brief moment.</p>
+      <p class="p-head">30–39 SECONDS | THE GREAT SKY WHALE</p>
+      <p>A monumental, majestic white sky whale slowly emerges from behind the distant sea of clouds.</p>
+      <p>The whale is impossibly enormous, larger than the surrounding floating islands, with elegant flowing fins, subtle pearl-white textures and delicate glowing golden patterns along its body.</p>
+      <p>Its anatomy is graceful and coherent. Its massive tail moves with slow, powerful, fluid motion, as if swimming peacefully through an invisible ocean in the sky.</p>
+      <p>Clouds gently separate and curl around its body as it emerges.</p>
+      <p>The camera settles into an astonishing low-angle wide composition, keeping the tiny woman in her yellow dress visible in the lower foreground while the magnificent whale dominates the sky.</p>
+      <p>The whale glides majestically from left to right above the landscape.</p>
+      <p>Soft wind sweeps through her hair, ribbon and dress. Waves spread gently across the lake.</p>
+      <p>The original golden fish swims upward and joins the glowing school accompanying the whale.</p>
+      <p>She realizes that her little companion has finally found its way home.</p>
+      <p>She gently raises her hand in farewell.</p>
+      <p class="p-head">39–45 SECONDS | THE BEAUTIFUL GOODBYE</p>
+      <p>The camera begins a slow, majestic aerial pullback, rising behind the woman and gradually revealing the extraordinary scale of the entire world.</p>
+      <p>The woman becomes a tiny elegant yellow silhouette standing in the mirror-like lake surrounded by endless flower-covered hills.</p>
+      <p>The small wooden cottage is visible far behind her among the flowers.</p>
+      <p>Multiple floating islands, cascading waterfalls, sunlit mist, enormous clouds and the distant golden horizon fill the widescreen composition.</p>
+      <p>The majestic white whale continues swimming peacefully toward the glowing horizon, accompanied by a flowing trail of tiny golden fish.</p>
+      <p>Warm sunlight illuminates the edges of the clouds.</p>
+      <p>Hold the final breathtaking panoramic composition for the last two seconds, allowing the environment, flowers, water and clouds to continue moving gently.</p>
+      <p>End with a profound feeling of peace, wonder and beautiful emotional release.</p>
+      <p class="p-head">CAMERA AND ANIMATION</p>
+      <p>Create the feeling of one beautifully choreographed continuous cinematic journey.</p>
+      <p>Smooth motivated camera movements, elegant tracking shots, subtle camera acceleration and deceleration, natural depth, dimensional parallax and seamless spatial continuity.</p>
+      <p>Maintain consistent geography throughout the film. The cottage, meadow, lake, floating islands and cloud ocean belong to the same connected world.</p>
+      <p>Natural weight, believable running mechanics, precise foot contact, organic fabric simulation, secondary hair movement, flowing fins, realistic water displacement and gentle environmental wind.</p>
+      <p>Maintain the same painterly animated aesthetic, soft cinematic lighting and color harmony from beginning to end.</p>
+      <p class="p-head">SOUND AND ORIGINAL MUSIC</p>
+      <p>Create an original emotional orchestral fantasy score synchronized with the visual journey.</p>
+      <p>Begin with intimate soft piano notes, delicate celesta and subtle magical chimes.</p>
+      <p>Introduce warm sweeping strings and gentle woodwinds as the door opens.</p>
+      <p>Build a playful uplifting orchestral rhythm during the run through the flower meadow.</p>
+      <p>Introduce delicate harp textures and shimmering bells as the golden fish emerge from the lake.</p>
+      <p>Create a brief moment of near silence before the whale appears.</p>
+      <p>Release into a magnificent emotional orchestral crescendo with soaring strings, warm French horns and airy wordless choir as the enormous whale emerges.</p>
+      <p>Resolve into tender piano and soft sustained strings during the final aerial panorama.</p>
+      <p>Include immersive natural sound effects: wooden door creaking, soft footsteps, flowing wind, rustling grass, distant waterfalls, gentle water splashes, magical shimmering sounds and a deep peaceful whale call echoing across the clouds.</p>
+      <p>No dialogue, no narration, no lyrics.</p>
+      <p class="p-head">CONSISTENCY AND QUALITY</p>
+      <p>Preserve the original character and art direction. Keep the animation stylized and painterly. Maintain clear visual storytelling and graceful movement throughout the full 45 seconds.</p>
+      <p>Avoid photorealistic human features, character redesign, outfit changes, facial inconsistency, unnatural anatomy, sliding feet, distorted hands, object morphing, abrupt transitions, random cuts, camera shaking, flickering, excessive lens flare, unmotivated zooms and sudden environmental changes.</p>
+      <p>No additional human characters. No subtitles, no typography, no logos, no watermarks, no black bars.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="result-h">
+    <h2 id="result-h">The result</h2>
+    <video controls playsinline preload="metadata" poster="poster.jpg" src="sky-whale-result.mp4"></video>
+    <p class="note">Straight out of Kling. The only change is a louder volume.</p>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>Made by Irvan Creative with Kling 4.5 on Higgsfield.</p>
+  <p>More prompts on Instagram: <a href="https://www.instagram.com/irvancreative/">@irvancreative</a></p>
+</footer>
+
+<textarea class="copy-source" id="prompt-raw" readonly tabindex="-1" aria-hidden="true">Create a breathtaking 16:9 45-second cinematic animated
+fantasy short film, continuing seamlessly from the
+provided first frame.
+
+A poetic journey of curiosity, freedom, discovery,
+and overwhelming wonder.
+
+VISUAL DIRECTION
+
+Preserve the exact artistic identity of the first
+frame throughout the entire film. Premium stylized
+3D animation with exquisite hand-painted storybook
+textures, painterly environments, beautifully
+sculpted shapes, expressive silhouettes, delicate
+brushwork, luminous colors and sophisticated
+animated feature-film cinematography.
+
+Rich atmospheric perspective, soft volumetric
+sunlight, gentle cinematic bloom, warm golden rim
+lighting, enormous dimensional clouds, subtle
+environmental movement and extraordinary landscape
+scale.
+
+The entire world feels alive, peaceful, elegant,
+magical and emotionally captivating.
+
+CHARACTER CONTINUITY
+
+Maintain the same young woman from the first frame
+throughout the entire sequence. Wavy shoulder-length
+dark brown hair, small red ribbon flowing behind
+her, flowing butter-yellow dress with puff sleeves
+and fitted waist, barefoot.
+
+Preserve her exact proportions, hairstyle, clothing,
+colors and illustrated appearance.
+
+Follow her primarily from behind and occasionally
+from a three-quarter rear perspective. Communicate
+her emotions through posture, subtle head movements,
+hesitation, breathing and graceful body language.
+
+The same luminous golden fish with delicate
+translucent flowing fins guides her throughout
+the journey.
+
+CINEMATIC SEQUENCE
+
+0–4 SECONDS | THE INVITATION
+
+Begin exactly from the supplied first frame.
+
+The magical golden fish gently swims through the
+air, its delicate translucent fins undulating
+gracefully, leaving a subtle trail of golden
+particles.
+
+The woman's fingers reach toward it with curiosity.
+Her red ribbon and yellow dress flutter softly
+in the breeze entering through the doorway.
+
+The fish slips through the narrow opening.
+
+She takes two gentle steps forward and pushes
+the turquoise wooden door fully open.
+
+The camera slowly glides forward behind her.
+
+4–9 SECONDS | A WORLD BEYOND IMAGINATION
+
+As the door opens, warm sunlight pours across
+the wooden floor. A handful of white flower petals
+drift into the room.
+
+The camera follows her through the doorway as
+the exposure gently adapts to reveal an absolutely
+enormous floating paradise above an endless
+ocean of clouds.
+
+Rolling emerald hills covered with millions of
+tiny white and pastel wildflowers stretch toward
+a distant crystal-clear lake.
+
+Majestic floating islands rise at different
+distances across the horizon, crowned with ancient
+trees, delicate stone arches and waterfalls
+cascading into luminous clouds far below.
+
+Towering white cumulus clouds create monumental
+shapes against a brilliant azure sky.
+
+Sunbeams travel through the atmospheric mist.
+
+She pauses briefly, overwhelmed by the scale
+and beauty of the landscape.
+
+The golden fish circles ahead, inviting her
+to follow.
+
+9–16 SECONDS | THE JOY OF FREEDOM
+
+She steps onto the meadow and gradually breaks
+into a joyful, graceful run after the golden fish.
+
+The camera floats smoothly behind her at waist
+height, following her movement through the
+sunlit field.
+
+Her yellow dress billows naturally with every
+stride. Her brown hair and red ribbon respond
+beautifully to the wind.
+
+Tall grasses bend beneath her feet. Wildflowers
+sway in rolling waves across the hillside.
+Tiny white butterflies rise as she passes.
+
+Flowers sweep past the foreground, creating rich
+cinematic parallax and a wonderful sensation
+of movement.
+
+The camera gently drifts toward her rear-left
+side, revealing the magnificent floating islands
+and distant waterfalls beyond her.
+
+She extends her arms slightly, enjoying the
+feeling of running freely through this impossible
+world.
+
+16–23 SECONDS | THE MIRROR LAKE
+
+The meadow naturally slopes downward toward
+a vast shallow crystal-clear lake reflecting
+the enormous sky.
+
+The golden fish glides just above the water.
+
+She follows it, running barefoot into the
+ankle-deep lake.
+
+Each footstep creates elegant, physically natural
+splashes and expanding circular ripples that
+catch the golden sunlight.
+
+The camera gradually lowers close to the water
+surface, capturing her flowing yellow dress,
+her moving reflection and sparkling droplets
+suspended briefly in the sunlight.
+
+Beneath the transparent water, several luminous
+golden fish appear and begin swimming alongside
+her.
+
+The distant islands and waterfalls remain
+consistent across the horizon.
+
+23–30 SECONDS | THE SKY OCEAN
+
+She gradually slows down and comes to a stop
+in the shallow water.
+
+The original golden fish rises gently in front
+of her.
+
+One by one, the other golden fish emerge from
+the lake and begin swimming through the air,
+their long translucent fins flowing like silk.
+
+Dozens of luminous fish gracefully spiral around
+her before ascending toward the clouds in a
+beautiful flowing formation.
+
+She raises her hand and tilts her head upward
+in silent amazement.
+
+The camera rises smoothly from water level,
+following the ascending fish over her shoulder.
+
+The wind gradually becomes stronger.
+
+A mysterious enormous shadow slowly travels
+across the lake, the surrounding meadow and
+the woman.
+
+The music becomes quiet for a brief moment.
+
+30–39 SECONDS | THE GREAT SKY WHALE
+
+A monumental, majestic white sky whale slowly
+emerges from behind the distant sea of clouds.
+
+The whale is impossibly enormous, larger than
+the surrounding floating islands, with elegant
+flowing fins, subtle pearl-white textures and
+delicate glowing golden patterns along its body.
+
+Its anatomy is graceful and coherent. Its massive
+tail moves with slow, powerful, fluid motion,
+as if swimming peacefully through an invisible
+ocean in the sky.
+
+Clouds gently separate and curl around its body
+as it emerges.
+
+The camera settles into an astonishing low-angle
+wide composition, keeping the tiny woman in her
+yellow dress visible in the lower foreground
+while the magnificent whale dominates the sky.
+
+The whale glides majestically from left to right
+above the landscape.
+
+Soft wind sweeps through her hair, ribbon and
+dress. Waves spread gently across the lake.
+
+The original golden fish swims upward and joins
+the glowing school accompanying the whale.
+
+She realizes that her little companion has
+finally found its way home.
+
+She gently raises her hand in farewell.
+
+39–45 SECONDS | THE BEAUTIFUL GOODBYE
+
+The camera begins a slow, majestic aerial pullback,
+rising behind the woman and gradually revealing
+the extraordinary scale of the entire world.
+
+The woman becomes a tiny elegant yellow silhouette
+standing in the mirror-like lake surrounded by
+endless flower-covered hills.
+
+The small wooden cottage is visible far behind
+her among the flowers.
+
+Multiple floating islands, cascading waterfalls,
+sunlit mist, enormous clouds and the distant
+golden horizon fill the widescreen composition.
+
+The majestic white whale continues swimming
+peacefully toward the glowing horizon, accompanied
+by a flowing trail of tiny golden fish.
+
+Warm sunlight illuminates the edges of the clouds.
+
+Hold the final breathtaking panoramic composition
+for the last two seconds, allowing the environment,
+flowers, water and clouds to continue moving gently.
+
+End with a profound feeling of peace, wonder
+and beautiful emotional release.
+
+CAMERA AND ANIMATION
+
+Create the feeling of one beautifully choreographed
+continuous cinematic journey.
+
+Smooth motivated camera movements, elegant
+tracking shots, subtle camera acceleration and
+deceleration, natural depth, dimensional parallax
+and seamless spatial continuity.
+
+Maintain consistent geography throughout the film.
+The cottage, meadow, lake, floating islands and
+cloud ocean belong to the same connected world.
+
+Natural weight, believable running mechanics,
+precise foot contact, organic fabric simulation,
+secondary hair movement, flowing fins, realistic
+water displacement and gentle environmental wind.
+
+Maintain the same painterly animated aesthetic,
+soft cinematic lighting and color harmony from
+beginning to end.
+
+SOUND AND ORIGINAL MUSIC
+
+Create an original emotional orchestral fantasy
+score synchronized with the visual journey.
+
+Begin with intimate soft piano notes, delicate
+celesta and subtle magical chimes.
+
+Introduce warm sweeping strings and gentle
+woodwinds as the door opens.
+
+Build a playful uplifting orchestral rhythm
+during the run through the flower meadow.
+
+Introduce delicate harp textures and shimmering
+bells as the golden fish emerge from the lake.
+
+Create a brief moment of near silence before
+the whale appears.
+
+Release into a magnificent emotional orchestral
+crescendo with soaring strings, warm French
+horns and airy wordless choir as the enormous
+whale emerges.
+
+Resolve into tender piano and soft sustained
+strings during the final aerial panorama.
+
+Include immersive natural sound effects:
+wooden door creaking, soft footsteps, flowing
+wind, rustling grass, distant waterfalls,
+gentle water splashes, magical shimmering sounds
+and a deep peaceful whale call echoing across
+the clouds.
+
+No dialogue, no narration, no lyrics.
+
+CONSISTENCY AND QUALITY
+
+Preserve the original character and art direction.
+Keep the animation stylized and painterly.
+Maintain clear visual storytelling and graceful
+movement throughout the full 45 seconds.
+
+Avoid photorealistic human features, character
+redesign, outfit changes, facial inconsistency,
+unnatural anatomy, sliding feet, distorted hands,
+object morphing, abrupt transitions, random cuts,
+camera shaking, flickering, excessive lens flare,
+unmotivated zooms and sudden environmental changes.
+
+No additional human characters.
+No subtitles, no typography, no logos,
+no watermarks, no black bars.</textarea>
+<p class="sr-only" role="status" aria-live="polite" id="copy-status"></p>
+
+<script>
+  (function () {
+    var raw = document.getElementById("prompt-raw");
+    var status = document.getElementById("copy-status");
+    var buttons = document.querySelectorAll("[data-copy]");
+
+    function fallbackCopy() {
+      raw.removeAttribute("aria-hidden");
+      raw.focus();
+      raw.select();
+      raw.setSelectionRange(0, raw.value.length);
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      raw.blur();
+      raw.setAttribute("aria-hidden", "true");
+      return ok;
+    }
+
+    function show(btn, text, copied) {
+      buttons.forEach(function (b) {
+        b.textContent = copied ? "Copied" : text;
+        if (copied) { b.setAttribute("data-copied", ""); } else { b.removeAttribute("data-copied"); }
+      });
+      status.textContent = copied ? "Prompt copied" : text;
+      clearTimeout(show.t);
+      show.t = setTimeout(function () {
+        buttons.forEach(function (b) { b.textContent = "Copy prompt"; b.removeAttribute("data-copied"); });
+      }, 2200);
+    }
+
+    buttons.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var text = raw.value;
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(
+            function () { show(btn, "", true); },
+            function () { var ok = fallbackCopy(); show(btn, ok ? "" : "Use Download .txt", ok); }
+          );
+        } else {
+          var ok = fallbackCopy();
+          show(btn, ok ? "" : "Use Download .txt", ok);
+        }
+      });
+    });
+  })();
+</script>
+</body>
+</html>
